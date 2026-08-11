@@ -1,600 +1,137 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Untuk Ririn</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            width: 100%;
-            height: 100vh;
-            overflow: hidden;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            font-family: Arial, sans-serif;
-
-            background:
-                radial-gradient(circle at 20% 20%, #fff5f7, transparent 35%),
-                linear-gradient(135deg, #ffdfe7, #fff8f9);
-        }
-
-        .container {
-            width: 100%;
-            text-align: center;
-            position: relative;
-            z-index: 5;
-        }
-
-        /* =========================
-           HALAMAN AWAL
-        ========================= */
-
-        .button-area {
-            width: 90%;
-            max-width: 380px;
-            height: 300px;
-
-            margin: auto;
-
-            position: relative;
-        }
-
-        .intro {
-            position: absolute;
-
-            top: 25px;
-            left: 0;
-            right: 0;
-
-            font-size: 16px;
-            color: #555;
-        }
-
-        .button {
-            position: absolute;
-
-            left: 50%;
-            top: 55%;
-
-            transform: translate(-50%, -50%);
-
-            padding: 17px 28px;
-
-            border: none;
-            border-radius: 50px;
-
-            background: white;
-
-            color: #444;
-
-            font-size: 16px;
-
-            box-shadow:
-                0 10px 30px rgba(0,0,0,0.12);
-
-            cursor: pointer;
-
-            /* Penting untuk Android */
-            touch-action: manipulation;
-            -webkit-tap-highlight-color: transparent;
-
-            transition:
-                left 0.25s ease,
-                top 0.25s ease,
-                transform 0.25s ease;
-        }
-
-        /* =========================
-           PESAN
-        ========================= */
-
-        .message {
-            display: none;
-
-            width: 88%;
-            max-width: 430px;
-
-            margin: auto;
-
-            padding: 35px 28px;
-
-            background: rgba(255,255,255,0.96);
-
-            border-radius: 28px;
-
-            box-shadow:
-                0 20px 60px rgba(0,0,0,0.13);
-
-            animation: appear 0.8s ease forwards;
-        }
-
-        .message h1 {
-            margin: 0 0 22px;
-
-            font-size: 27px;
-
-            color: #333;
-        }
-
-        .message p {
-            margin: 0;
-
-            font-size: 17px;
-
-            line-height: 1.7;
-
-            color: #555;
-        }
-
-        .signature {
-            margin-top: 25px;
-
-            color: #e45d77;
-
-            font-size: 15px;
-
-            font-weight: bold;
-        }
-
-        /* =========================
-           HATI
-        ========================= */
-
-        .heart {
-            position: fixed;
-
-            top: -40px;
-
-            pointer-events: none;
-
-            z-index: 2;
-
-            animation: fall linear forwards;
-        }
-
-        /* =========================
-           ANIMASI
-        ========================= */
-
-        @keyframes appear {
-
-            0% {
-                opacity: 0;
-
-                transform:
-                    translateY(35px)
-                    scale(0.85);
-            }
-
-            70% {
-                transform:
-                    translateY(-5px)
-                    scale(1.02);
-            }
-
-            100% {
-                opacity: 1;
-
-                transform:
-                    translateY(0)
-                    scale(1);
-            }
-        }
-
-        @keyframes fall {
-
-            0% {
-                transform:
-                    translateY(-40px)
-                    rotate(0deg);
-
-                opacity: 0;
-            }
-
-            15% {
-                opacity: 0.8;
-            }
-
-            100% {
-                transform:
-                    translateY(110vh)
-                    rotate(360deg);
-
-                opacity: 0;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Ririn</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0; min-height:100vh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffe0e8,#fff8f9);
+}
+.wrap{width:100%;text-align:center}
+.area{
+    width:92%;max-width:390px;height:300px;
+    margin:auto;position:relative;
+}
+.intro{position:absolute;top:25px;left:0;right:0;color:#555;font-size:16px}
+#btn{
+    position:absolute;left:50%;top:55%;
+    transform:translate(-50%,-50%);
+    border:0;border-radius:50px;padding:17px 28px;
+    background:#fff;color:#444;font-size:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    touch-action:none;-webkit-tap-highlight-color:transparent;
+    transition:left .22s ease,top .22s ease,transform .22s ease;
+}
+.card{
+    display:none;width:88%;max-width:430px;margin:auto;
+    padding:34px 27px;background:rgba(255,255,255,.96);
+    border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.13);
+    animation:show .7s ease;
+}
+.card h1{margin:0 0 20px;font-size:27px;color:#333}
+.card p{margin:0;font-size:17px;line-height:1.7;color:#555}
+.sign{margin-top:24px;color:#e45d77;font-weight:bold;font-size:15px}
+.heart{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:1}
+@keyframes show{from{opacity:0;transform:translateY(30px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:0}15%{opacity:.8}to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
 </head>
-
-
 <body>
-
-    <div class="container">
-
-        <!-- =========================
-             TOMBOL
-        ========================= -->
-
-        <div
-            class="button-area"
-            id="buttonArea">
-
-            <div class="intro">
-                Ririn, pencet ini dulu...
-            </div>
-
-            <button
-                class="button"
-                id="sorryButton">
-
-                pencet ini :)
-
-            </button>
-
-        </div>
-
-
-        <!-- =========================
-             PESAN
-        ========================= -->
-
-        <div
-            class="message"
-            id="message">
-
-            <h1>
-                Ririn Sabila
-            </h1>
-
-            <p>
-
-                Maaf belakangan ini aku nyebelin ya.
-
-                <br><br>
-
-                Aku sadar beberapa hari ini mungkin
-                ada sikap aku yang bikin kamu kesel
-                atau nggak nyaman.
-
-                <br><br>
-
-                Nggak ada maksud buat bikin kamu
-                kesel kok. Jadi ya...
-                maafin aku ya.
-
-                <br><br>
-
-                Jangan bete lama-lama.
-                Sini baik lagi.
-
-            </p>
-
-            <div class="signature">
-
-                — dari pacar kamu yang ganteng
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <script>
-
-        /* =========================
-           ELEMENT
-        ========================= */
-
-        const button =
-            document.getElementById("sorryButton");
-
-        const buttonArea =
-            document.getElementById("buttonArea");
-
-        const message =
-            document.getElementById("message");
-
-
-        /* =========================
-           STATUS
-        ========================= */
-
-        let moveCount = 0;
-
-        let readyToOpen = false;
-
-
-        /* =========================
-           TOMBOL
-        ========================= */
-
-        button.addEventListener(
-            "pointerdown",
-            function(event) {
-
-                /*
-                    Ini sengaja menggunakan
-                    pointerdown supaya bekerja
-                    di Android maupun laptop.
-                */
-
-                event.preventDefault();
-
-
-                /*
-
-                    Kalau sudah 3 kali kabur,
-                    tap berikutnya membuka pesan.
-
-                */
-
-                if (readyToOpen) {
-
-                    openMessage();
-
-                    return;
-                }
-
-
-                /* =====================
-                   TOMBOL KABUR
-                ===================== */
-
-                moveCount++;
-
-
-                /*
-                    Setelah 3 kali kabur,
-                    tombol berhenti.
-                */
-
-                if (moveCount >= 3) {
-
-                    readyToOpen = true;
-
-                    button.innerText =
-                        "yaudah pencet aja 😭";
-
-                    button.style.left =
-                        "50%";
-
-                    button.style.top =
-                        "55%";
-
-                    button.style.transform =
-                        "translate(-50%, -50%)";
-
-                    return;
-                }
-
-
-                /*
-                    Ukuran area.
-                */
-
-                const areaWidth =
-                    buttonArea.clientWidth;
-
-                const areaHeight =
-                    buttonArea.clientHeight;
-
-
-                const buttonWidth =
-                    button.offsetWidth;
-
-                const buttonHeight =
-                    button.offsetHeight;
-
-
-                /*
-                    Posisi maksimal.
-                */
-
-                const maxX =
-                    areaWidth - buttonWidth;
-
-                const maxY =
-                    areaHeight - buttonHeight;
-
-
-                /*
-                    Posisi random.
-                */
-
-                const randomX =
-                    Math.random() * maxX;
-
-
-                const randomY =
-                    70 +
-                    Math.random() *
-                    (maxY - 70);
-
-
-                /*
-                    Pindahkan tombol.
-                */
-
-                button.style.left =
-                    randomX + "px";
-
-                button.style.top =
-                    randomY + "px";
-
-
-                /*
-                    Putar sedikit.
-                */
-
-                const rotation =
-                    Math.random() * 16 - 8;
-
-
-                button.style.transform =
-                    "rotate(" +
-                    rotation +
-                    "deg)";
-
-
-                /*
-                    Tulisan berubah.
-                */
-
-                if (moveCount === 1) {
-
-                    button.innerText =
-                        "eh jangan 😭";
-
-                }
-
-                else if (moveCount === 2) {
-
-                    button.innerText =
-                        "bentar dulu 😭";
-
-                }
-
-            }
-        );
-
-
-        /* =========================
-           BUKA PESAN
-        ========================= */
-
-        function openMessage() {
-
-            /*
-                Hilangkan tombol.
-            */
-
-            buttonArea.style.display =
-                "none";
-
-
-            /*
-                Munculkan pesan.
-            */
-
-            message.style.display =
-                "block";
-
-
-            /*
-                Hati mulai turun.
-            */
-
-            for (
-                let i = 0;
-                i < 22;
-                i++
-            ) {
-
-                setTimeout(
-                    createHeart,
-                    i * 120
-                );
-
-            }
-
-        }
-
-
-        /* =========================
-           HATI
-        ========================= */
-
-        function createHeart() {
-
-            const heart =
-                document.createElement("div");
-
-
-            heart.className =
-                "heart";
-
-
-            /*
-                Bentuk hati random.
-            */
-
-            if (
-                Math.random() > 0.5
-            ) {
-
-                heart.innerText = "♥";
-
-            } else {
-
-                heart.innerText = "♡";
-
-            }
-
-
-            /*
-                Posisi random.
-            */
-
-            heart.style.left =
-                Math.random() *
-                100 +
-                "vw";
-
-
-            /*
-                Ukuran random.
-            */
-
-            heart.style.fontSize =
-                14 +
-                Math.random() *
-                20 +
-                "px";
-
-
-            /*
-                Kecepatan random.
-            */
-
-            heart.style.animationDuration =
-                3 +
-                Math.random() *
-                4 +
-                "s";
-
-
-            document.body.appendChild(
-                heart
-            );
-
-
-            /*
-                Bersihkan setelah selesai.
-            */
-
-            setTimeout(
-                function() {
-
-                    heart.remove();
-
-                },
-                7500
-            );
-
-        }
-
-    </script>
-
+<div class="wrap">
+
+<div class="area" id="area">
+    <div class="intro">Ririn, pencet ini dulu...</div>
+    <button id="btn" type="button">pencet ini :)</button>
+</div>
+
+<div class="card" id="card">
+    <h1>Ririn Sabila</h1>
+    <p>
+        Maaf belakangan ini aku nyebelin ya.
+        <br><br>
+        Aku sadar beberapa hari ini mungkin ada sikap aku
+        yang bikin kamu kesel atau nggak nyaman.
+        <br><br>
+        Nggak ada maksud buat bikin kamu kesel kok.
+        Jadi ya... maafin aku ya.
+        <br><br>
+        Jangan bete lama-lama. Sini baik lagi.
+    </p>
+    <div class="sign">— dari pacar kamu yang ganteng</div>
+</div>
+
+</div>
+
+<script>
+const btn=document.getElementById("btn");
+const area=document.getElementById("area");
+const card=document.getElementById("card");
+let count=0;
+let ready=false;
+
+function moveButton(){
+    count++;
+
+    if(count>=3){
+        ready=true;
+        btn.textContent="yaudah pencet aja 😭";
+        btn.style.left="50%";
+        btn.style.top="55%";
+        btn.style.transform="translate(-50%,-50%)";
+        return;
+    }
+
+    const maxX=Math.max(5,area.clientWidth-btn.offsetWidth-5);
+    const maxY=Math.max(100,area.clientHeight-btn.offsetHeight-10);
+    const x=5+Math.random()*Math.max(1,maxX-10);
+    const y=75+Math.random()*Math.max(1,maxY-75);
+    const r=Math.random()*14-7;
+
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+    btn.style.transform="rotate("+r+"deg)";
+    btn.textContent=count===1?"eh jangan 😭":"bentar dulu 😭";
+}
+
+function openPage(){
+    area.style.display="none";
+    card.style.display="block";
+    for(let i=0;i<22;i++) setTimeout(makeHeart,i*100);
+}
+
+btn.addEventListener("click",function(e){
+    if(ready){
+        openPage();
+    }else{
+        e.preventDefault();
+        moveButton();
+    }
+});
+
+btn.addEventListener("touchend",function(e){
+    e.preventDefault();
+    if(ready){
+        openPage();
+    }else{
+        moveButton();
+    }
+},{passive:false});
+
+function makeHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent=Math.random()>.5?"♥":"♡";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*20)+"px";
+    h.style.animationDuration=(3+Math.random()*4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7500);
+}
+</script>
 </body>
 </html>
