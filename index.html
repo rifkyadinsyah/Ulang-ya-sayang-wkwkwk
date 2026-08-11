@@ -24,23 +24,25 @@
             font-family: Arial, sans-serif;
 
             background:
-                radial-gradient(circle at top left, #fff0f3, transparent 40%),
-                linear-gradient(135deg, #ffdce5, #fff7f8);
+                radial-gradient(circle at 20% 20%, #fff5f7, transparent 35%),
+                linear-gradient(135deg, #ffdfe7, #fff8f9);
+        }
+
+        .container {
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 5;
         }
 
         /* =========================
            HALAMAN AWAL
         ========================= */
 
-        .container {
-            width: 100%;
-            text-align: center;
-        }
-
         .button-area {
             width: 90%;
-            max-width: 360px;
-            height: 250px;
+            max-width: 380px;
+            height: 300px;
 
             margin: auto;
 
@@ -48,23 +50,27 @@
         }
 
         .intro {
-            margin-bottom: 25px;
-            color: #555;
+            position: absolute;
+
+            top: 25px;
+            left: 0;
+            right: 0;
+
             font-size: 16px;
+            color: #555;
         }
 
         .button {
             position: absolute;
 
             left: 50%;
-            top: 50%;
+            top: 55%;
 
             transform: translate(-50%, -50%);
 
-            border: none;
-
             padding: 17px 28px;
 
+            border: none;
             border-radius: 50px;
 
             background: white;
@@ -78,12 +84,14 @@
 
             cursor: pointer;
 
+            /* Penting untuk Android */
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+
             transition:
                 left 0.25s ease,
                 top 0.25s ease,
                 transform 0.25s ease;
-
-            -webkit-tap-highlight-color: transparent;
         }
 
         /* =========================
@@ -94,26 +102,26 @@
             display: none;
 
             width: 88%;
-            max-width: 420px;
+            max-width: 430px;
 
             margin: auto;
 
             padding: 35px 28px;
 
-            background: rgba(255,255,255,0.94);
+            background: rgba(255,255,255,0.96);
 
             border-radius: 28px;
 
             box-shadow:
-                0 20px 50px rgba(0,0,0,0.12);
+                0 20px 60px rgba(0,0,0,0.13);
 
-            animation: messageAppear 0.8s ease forwards;
+            animation: appear 0.8s ease forwards;
         }
 
         .message h1 {
-            margin: 0 0 20px;
+            margin: 0 0 22px;
 
-            font-size: 26px;
+            font-size: 27px;
 
             color: #333;
         }
@@ -121,11 +129,11 @@
         .message p {
             margin: 0;
 
-            color: #555;
-
             font-size: 17px;
 
             line-height: 1.7;
+
+            color: #555;
         }
 
         .signature {
@@ -133,9 +141,9 @@
 
             color: #e45d77;
 
-            font-weight: bold;
-
             font-size: 15px;
+
+            font-weight: bold;
         }
 
         /* =========================
@@ -145,29 +153,26 @@
         .heart {
             position: fixed;
 
-            top: -30px;
+            top: -40px;
 
             pointer-events: none;
 
-            animation:
-                fall linear forwards;
+            z-index: 2;
 
-            opacity: 0.7;
-
-            z-index: 1;
+            animation: fall linear forwards;
         }
 
         /* =========================
            ANIMASI
         ========================= */
 
-        @keyframes messageAppear {
+        @keyframes appear {
 
             0% {
                 opacity: 0;
 
                 transform:
-                    translateY(40px)
+                    translateY(35px)
                     scale(0.85);
             }
 
@@ -190,7 +195,7 @@
 
             0% {
                 transform:
-                    translateY(-30px)
+                    translateY(-40px)
                     rotate(0deg);
 
                 opacity: 0;
@@ -214,26 +219,26 @@
 
 <body>
 
-
     <div class="container">
 
-
         <!-- =========================
-             TOMBOL AWAL
+             TOMBOL
         ========================= -->
 
-        <div id="buttonArea" class="button-area">
+        <div
+            class="button-area"
+            id="buttonArea">
 
             <div class="intro">
                 Ririn, pencet ini dulu...
             </div>
 
             <button
-                id="button"
-                class="button">
+                class="button"
+                id="sorryButton">
 
                 pencet ini :)
-                
+
             </button>
 
         </div>
@@ -244,13 +249,12 @@
         ========================= -->
 
         <div
-            id="message"
-            class="message">
+            class="message"
+            id="message">
 
             <h1>
                 Ririn Sabila
             </h1>
-
 
             <p>
 
@@ -258,9 +262,9 @@
 
                 <br><br>
 
-                Aku sadar beberapa hari ini
-                mungkin ada sikap aku yang bikin
-                kamu kesel atau nggak nyaman.
+                Aku sadar beberapa hari ini mungkin
+                ada sikap aku yang bikin kamu kesel
+                atau nggak nyaman.
 
                 <br><br>
 
@@ -275,7 +279,6 @@
 
             </p>
 
-
             <div class="signature">
 
                 — dari pacar kamu yang ganteng
@@ -284,19 +287,17 @@
 
         </div>
 
-
     </div>
 
 
     <script>
 
-
         /* =========================
-           VARIABEL
+           ELEMENT
         ========================= */
 
         const button =
-            document.getElementById("button");
+            document.getElementById("sorryButton");
 
         const buttonArea =
             document.getElementById("buttonArea");
@@ -305,156 +306,174 @@
             document.getElementById("message");
 
 
+        /* =========================
+           STATUS
+        ========================= */
+
         let moveCount = 0;
 
-        let canClick = false;
+        let readyToOpen = false;
 
 
         /* =========================
-           TOMBOL LARI
+           TOMBOL
         ========================= */
 
-        function runAway(event) {
+        button.addEventListener(
+            "pointerdown",
+            function(event) {
 
-            /*
-                Mencegah tap langsung
-                membuka pesan.
-            */
+                /*
+                    Ini sengaja menggunakan
+                    pointerdown supaya bekerja
+                    di Android maupun laptop.
+                */
 
-            event.preventDefault();
-
-
-            moveCount++;
+                event.preventDefault();
 
 
-            /*
-                Setelah 3 kali lari,
-                tombol berhenti kabur.
-            */
+                /*
 
-            if (moveCount >= 3) {
+                    Kalau sudah 3 kali kabur,
+                    tap berikutnya membuka pesan.
 
-                canClick = true;
+                */
 
-                button.innerText =
-                    "yaudah pencet aja 😭";
+                if (readyToOpen) {
 
-                button.style.left = "50%";
+                    openMessage();
 
-                button.style.top = "50%";
+                    return;
+                }
+
+
+                /* =====================
+                   TOMBOL KABUR
+                ===================== */
+
+                moveCount++;
+
+
+                /*
+                    Setelah 3 kali kabur,
+                    tombol berhenti.
+                */
+
+                if (moveCount >= 3) {
+
+                    readyToOpen = true;
+
+                    button.innerText =
+                        "yaudah pencet aja 😭";
+
+                    button.style.left =
+                        "50%";
+
+                    button.style.top =
+                        "55%";
+
+                    button.style.transform =
+                        "translate(-50%, -50%)";
+
+                    return;
+                }
+
+
+                /*
+                    Ukuran area.
+                */
+
+                const areaWidth =
+                    buttonArea.clientWidth;
+
+                const areaHeight =
+                    buttonArea.clientHeight;
+
+
+                const buttonWidth =
+                    button.offsetWidth;
+
+                const buttonHeight =
+                    button.offsetHeight;
+
+
+                /*
+                    Posisi maksimal.
+                */
+
+                const maxX =
+                    areaWidth - buttonWidth;
+
+                const maxY =
+                    areaHeight - buttonHeight;
+
+
+                /*
+                    Posisi random.
+                */
+
+                const randomX =
+                    Math.random() * maxX;
+
+
+                const randomY =
+                    70 +
+                    Math.random() *
+                    (maxY - 70);
+
+
+                /*
+                    Pindahkan tombol.
+                */
+
+                button.style.left =
+                    randomX + "px";
+
+                button.style.top =
+                    randomY + "px";
+
+
+                /*
+                    Putar sedikit.
+                */
+
+                const rotation =
+                    Math.random() * 16 - 8;
+
 
                 button.style.transform =
-                    "translate(-50%, -50%)";
-
-                return;
-            }
-
-
-            /*
-                Area tempat tombol boleh bergerak.
-            */
-
-            const areaWidth =
-                buttonArea.clientWidth;
-
-            const areaHeight =
-                buttonArea.clientHeight;
+                    "rotate(" +
+                    rotation +
+                    "deg)";
 
 
-            const buttonWidth =
-                button.offsetWidth;
+                /*
+                    Tulisan berubah.
+                */
 
-            const buttonHeight =
-                button.offsetHeight;
+                if (moveCount === 1) {
 
+                    button.innerText =
+                        "eh jangan 😭";
 
-            /*
-                Posisi random.
-            */
+                }
 
-            const maxX =
-                areaWidth - buttonWidth;
+                else if (moveCount === 2) {
 
-            const maxY =
-                areaHeight - buttonHeight;
+                    button.innerText =
+                        "bentar dulu 😭";
 
-
-            const randomX =
-                Math.random() * maxX;
-
-
-            const randomY =
-                Math.random() * maxY;
-
-
-            /*
-                Tombol pindah.
-            */
-
-            button.style.left =
-                randomX + "px";
-
-            button.style.top =
-                randomY + "px";
-
-
-            /*
-                Sedikit muter biar lucu.
-            */
-
-            const rotation =
-                Math.random() * 16 - 8;
-
-
-            button.style.transform =
-                "rotate(" +
-                rotation +
-                "deg)";
-
-
-            /*
-                Ubah tulisan sedikit.
-            */
-
-            if (moveCount === 1) {
-
-                button.innerText =
-                    "eh jangan 😭";
+                }
 
             }
-
-            if (moveCount === 2) {
-
-                button.innerText =
-                    "bentar dulu 😭";
-
-            }
-
-        }
+        );
 
 
         /* =========================
            BUKA PESAN
         ========================= */
 
-        function openMessage(event) {
-
-            event.preventDefault();
-
-
-            /*
-                Kalau belum 3 kali kabur,
-                jangan buka pesan.
-            */
-
-            if (!canClick) {
-
-                runAway(event);
-
-                return;
-
-            }
-
+        function openMessage() {
 
             /*
                 Hilangkan tombol.
@@ -465,7 +484,7 @@
 
 
             /*
-                Tampilkan pesan.
+                Munculkan pesan.
             */
 
             message.style.display =
@@ -473,12 +492,12 @@
 
 
             /*
-                Hati jatuh.
+                Hati mulai turun.
             */
 
             for (
                 let i = 0;
-                i < 20;
+                i < 22;
                 i++
             ) {
 
@@ -493,53 +512,7 @@
 
 
         /* =========================
-           EVENT ANDROID
-        ========================= */
-
-        /*
-            Saat disentuh,
-            tombol akan kabur.
-        */
-
-        button.addEventListener(
-            "touchstart",
-            runAway,
-            {
-                passive: false
-            }
-        );
-
-
-        /*
-            Untuk mouse/laptop.
-        */
-
-        button.addEventListener(
-            "mouseenter",
-            function(event) {
-
-                if (!canClick) {
-
-                    runAway(event);
-
-                }
-
-            }
-        );
-
-
-        /*
-            Saat tombol benar-benar diklik.
-        */
-
-        button.addEventListener(
-            "click",
-            openMessage
-        );
-
-
-        /* =========================
-           BIKIN HATI
+           HATI
         ========================= */
 
         function createHeart() {
@@ -553,24 +526,20 @@
 
 
             /*
-                Variasi hati.
+                Bentuk hati random.
             */
 
-            const hearts = [
-                "♡",
-                "♥",
-                "♡",
-                "♥"
-            ];
+            if (
+                Math.random() > 0.5
+            ) {
 
+                heart.innerText = "♥";
 
-            heart.innerText =
-                hearts[
-                    Math.floor(
-                        Math.random() *
-                        hearts.length
-                    )
-                ];
+            } else {
+
+                heart.innerText = "♡";
+
+            }
 
 
             /*
@@ -590,7 +559,7 @@
             heart.style.fontSize =
                 14 +
                 Math.random() *
-                18 +
+                20 +
                 "px";
 
 
@@ -611,7 +580,7 @@
 
 
             /*
-                Hapus setelah selesai.
+                Bersihkan setelah selesai.
             */
 
             setTimeout(
@@ -620,11 +589,10 @@
                     heart.remove();
 
                 },
-                7000
+                7500
             );
 
         }
-
 
     </script>
 
