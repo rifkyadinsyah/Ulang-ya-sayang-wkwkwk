@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Untuk Ririn</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at top left, #fff0f3, transparent 40%),
+                linear-gradient(135deg, #ffdce5, #fff7f8);
+        }
+
+        /* =========================
+           HALAMAN AWAL
+        ========================= */
+
+        .container {
+            width: 100%;
+            text-align: center;
+        }
+
+        .button-area {
+            width: 90%;
+            max-width: 360px;
+            height: 250px;
+
+            margin: auto;
+
+            position: relative;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .button {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border: none;
+
+            padding: 17px 28px;
+
+            border-radius: 50px;
+
+            background: white;
+
+            color: #444;
+
+            font-size: 16px;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.12);
+
+            cursor: pointer;
+
+            transition:
+                left 0.25s ease,
+                top 0.25s ease,
+                transform 0.25s ease;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =========================
+           PESAN
+        ========================= */
+
+        .message {
+            display: none;
+
+            width: 88%;
+            max-width: 420px;
+
+            margin: auto;
+
+            padding: 35px 28px;
+
+            background: rgba(255,255,255,0.94);
+
+            border-radius: 28px;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.12);
+
+            animation: messageAppear 0.8s ease forwards;
+        }
+
+        .message h1 {
+            margin: 0 0 20px;
+
+            font-size: 26px;
+
+            color: #333;
+        }
+
+        .message p {
+            margin: 0;
+
+            color: #555;
+
+            font-size: 17px;
+
+            line-height: 1.7;
+        }
+
+        .signature {
+            margin-top: 25px;
+
+            color: #e45d77;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+        /* =========================
+           HATI
+        ========================= */
+
+        .heart {
+            position: fixed;
+
+            top: -30px;
+
+            pointer-events: none;
+
+            animation:
+                fall linear forwards;
+
+            opacity: 0.7;
+
+            z-index: 1;
+        }
+
+        /* =========================
+           ANIMASI
+        ========================= */
+
+        @keyframes messageAppear {
+
+            0% {
+                opacity: 0;
+
+                transform:
+                    translateY(40px)
+                    scale(0.85);
+            }
+
+            70% {
+                transform:
+                    translateY(-5px)
+                    scale(1.02);
+            }
+
+            100% {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+        @keyframes fall {
+
+            0% {
+                transform:
+                    translateY(-30px)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform:
+                    translateY(110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="container">
+
+
+        <!-- =========================
+             TOMBOL AWAL
+        ========================= -->
+
+        <div id="buttonArea" class="button-area">
+
+            <div class="intro">
+                Ririn, pencet ini dulu...
+            </div>
+
+            <button
+                id="button"
+                class="button">
+
+                pencet ini :)
+                
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             PESAN
+        ========================= -->
+
+        <div
+            id="message"
+            class="message">
+
+            <h1>
+                Ririn Sabila
+            </h1>
+
+
+            <p>
+
+                Maaf belakangan ini aku nyebelin ya.
+
+                <br><br>
+
+                Aku sadar beberapa hari ini
+                mungkin ada sikap aku yang bikin
+                kamu kesel atau nggak nyaman.
+
+                <br><br>
+
+                Nggak ada maksud buat bikin kamu
+                kesel kok. Jadi ya...
+                maafin aku ya.
+
+                <br><br>
+
+                Jangan bete lama-lama.
+                Sini baik lagi.
+
+            </p>
+
+
+            <div class="signature">
+
+                — dari pacar kamu yang ganteng
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+
+        /* =========================
+           VARIABEL
+        ========================= */
+
+        const button =
+            document.getElementById("button");
+
+        const buttonArea =
+            document.getElementById("buttonArea");
+
+        const message =
+            document.getElementById("message");
+
+
+        let moveCount = 0;
+
+        let canClick = false;
+
+
+        /* =========================
+           TOMBOL LARI
+        ========================= */
+
+        function runAway(event) {
+
+            /*
+                Mencegah tap langsung
+                membuka pesan.
+            */
+
+            event.preventDefault();
+
+
+            moveCount++;
+
+
+            /*
+                Setelah 3 kali lari,
+                tombol berhenti kabur.
+            */
+
+            if (moveCount >= 3) {
+
+                canClick = true;
+
+                button.innerText =
+                    "yaudah pencet aja 😭";
+
+                button.style.left = "50%";
+
+                button.style.top = "50%";
+
+                button.style.transform =
+                    "translate(-50%, -50%)";
+
+                return;
+            }
+
+
+            /*
+                Area tempat tombol boleh bergerak.
+            */
+
+            const areaWidth =
+                buttonArea.clientWidth;
+
+            const areaHeight =
+                buttonArea.clientHeight;
+
+
+            const buttonWidth =
+                button.offsetWidth;
+
+            const buttonHeight =
+                button.offsetHeight;
+
+
+            /*
+                Posisi random.
+            */
+
+            const maxX =
+                areaWidth - buttonWidth;
+
+            const maxY =
+                areaHeight - buttonHeight;
+
+
+            const randomX =
+                Math.random() * maxX;
+
+
+            const randomY =
+                Math.random() * maxY;
+
+
+            /*
+                Tombol pindah.
+            */
+
+            button.style.left =
+                randomX + "px";
+
+            button.style.top =
+                randomY + "px";
+
+
+            /*
+                Sedikit muter biar lucu.
+            */
+
+            const rotation =
+                Math.random() * 16 - 8;
+
+
+            button.style.transform =
+                "rotate(" +
+                rotation +
+                "deg)";
+
+
+            /*
+                Ubah tulisan sedikit.
+            */
+
+            if (moveCount === 1) {
+
+                button.innerText =
+                    "eh jangan 😭";
+
+            }
+
+            if (moveCount === 2) {
+
+                button.innerText =
+                    "bentar dulu 😭";
+
+            }
+
+        }
+
+
+        /* =========================
+           BUKA PESAN
+        ========================= */
+
+        function openMessage(event) {
+
+            event.preventDefault();
+
+
+            /*
+                Kalau belum 3 kali kabur,
+                jangan buka pesan.
+            */
+
+            if (!canClick) {
+
+                runAway(event);
+
+                return;
+
+            }
+
+
+            /*
+                Hilangkan tombol.
+            */
+
+            buttonArea.style.display =
+                "none";
+
+
+            /*
+                Tampilkan pesan.
+            */
+
+            message.style.display =
+                "block";
+
+
+            /*
+                Hati jatuh.
+            */
+
+            for (
+                let i = 0;
+                i < 20;
+                i++
+            ) {
+
+                setTimeout(
+                    createHeart,
+                    i * 120
+                );
+
+            }
+
+        }
+
+
+        /* =========================
+           EVENT ANDROID
+        ========================= */
+
+        /*
+            Saat disentuh,
+            tombol akan kabur.
+        */
+
+        button.addEventListener(
+            "touchstart",
+            runAway,
+            {
+                passive: false
+            }
+        );
+
+
+        /*
+            Untuk mouse/laptop.
+        */
+
+        button.addEventListener(
+            "mouseenter",
+            function(event) {
+
+                if (!canClick) {
+
+                    runAway(event);
+
+                }
+
+            }
+        );
+
+
+        /*
+            Saat tombol benar-benar diklik.
+        */
+
+        button.addEventListener(
+            "click",
+            openMessage
+        );
+
+
+        /* =========================
+           BIKIN HATI
+        ========================= */
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.className =
+                "heart";
+
+
+            /*
+                Variasi hati.
+            */
+
+            const hearts = [
+                "♡",
+                "♥",
+                "♡",
+                "♥"
+            ];
+
+
+            heart.innerText =
+                hearts[
+                    Math.floor(
+                        Math.random() *
+                        hearts.length
+                    )
+                ];
+
+
+            /*
+                Posisi random.
+            */
+
+            heart.style.left =
+                Math.random() *
+                100 +
+                "vw";
+
+
+            /*
+                Ukuran random.
+            */
+
+            heart.style.fontSize =
+                14 +
+                Math.random() *
+                18 +
+                "px";
+
+
+            /*
+                Kecepatan random.
+            */
+
+            heart.style.animationDuration =
+                3 +
+                Math.random() *
+                4 +
+                "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+
+            /*
+                Hapus setelah selesai.
+            */
+
+            setTimeout(
+                function() {
+
+                    heart.remove();
+
+                },
+                7000
+            );
+
+        }
+
+
+    </script>
+
+</body>
+</html>
